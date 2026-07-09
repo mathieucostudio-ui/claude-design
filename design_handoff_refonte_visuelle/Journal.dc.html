@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background-color:{{ bg }};background-image:radial-gradient({{ grainDot }} 1px, transparent 1px);background-size:3px 3px;color:{{ ink }};transition:background-color .4s,color .4s;font-family:'Space Grotesk',sans-serif" data-screen-label="Journal — index">
+
+  <div style="position:fixed;top:0;left:0;height:2px;width:{{ pageProgressPct }}%;background:{{ accent }};z-index:60;transition:width .1s linear;pointer-events:none"></div>
+
+  <div style="position:fixed;left:{{ cursorLabelX }}px;top:{{ cursorLabelY }}px;z-index:70;transform:translate(18px,18px);opacity:{{ cursorLabelOpacity }};transition:opacity .25s ease;pointer-events:none;background:{{ ink }};color:{{ bg }};font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px">Lire l'article →</div>
+
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;background:{{ navBg }};border-bottom:1px solid {{ hairline }}">
+    <a href="Home.dc.html" style="font:italic 500 21px/1 Newsreader,serif">Mathieu&amp;Co</a>
+    <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap">
+      <a href="Home.dc.html#sommaire" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="{{ navLinkHover }}">Projets</a>
+      <a href="Home.dc.html#studio" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="{{ navLinkHover }}">Studio</a>
+      <a href="Journal.dc.html" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:{{ accent }}">Journal</a>
+      <a href="Contact.dc.html" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="{{ navLinkHover }}">Contact</a>
+      <button onClick="{{ toggleDark }}" style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid {{ hairline }};color:{{ ink }};padding:9px 14px;cursor:pointer">{{ toggleLabel }}</button>
+    </div>
+  </nav>
+
+  <header style="padding:160px 40px 56px">
+    <div style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:{{ accent }};text-transform:uppercase;margin-bottom:18px">Nouveau — Section Journal</div>
+    <div style="font:italic 500 clamp(44px,6vw,72px)/1.05 Newsreader,serif;margin-bottom:20px">Journal</div>
+    <p style="font:400 16px/1.7 'Space Grotesk',sans-serif;color:{{ ink60 }};max-width:560px">Notes de chantier, choix de matière, retours d'expérience — écrites par Mathieu, au fil des projets.</p>
+  </header>
+
+  <div style="padding:0 40px 40px;display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid {{ hairline }}">
+    <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="4">
+      <button onClick="{{ cat.select }}" style="background:none;border:1px solid {{ cat.border }};color:{{ cat.color }};font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;cursor:pointer;margin-bottom:16px">{{ cat.label }}</button>
+    </sc-for>
+  </div>
+
+  <section style="padding:56px 40px 120px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1px;background:{{ hairline }}">
+      <sc-for list="{{ filteredArticles }}" as="a" hint-placeholder-count="6">
+        <a href="JournalArticle.dc.html" ref="{{ a.ref }}" onMouseEnter="{{ a.onEnter }}" onMouseMove="{{ handleCursorMove }}" onMouseLeave="{{ handleCardLeave }}" style="display:block;background:{{ bg }};padding:28px;opacity:{{ a.opacity }};transform:{{ a.transform }};transition:{{ a.transition }}">
+          <div style="position:relative;height:180px;margin-bottom:20px;overflow:hidden">
+            <div style="position:absolute;inset:0;background:repeating-linear-gradient(120deg,{{ stripe }} 0 14px,transparent 14px 28px);transform:{{ a.imgScale }};transition:transform .5s cubic-bezier(.16,1,.3,1)"></div>
+            <div style="position:absolute;left:12px;bottom:10px;font:400 9px/1 'JetBrains Mono',monospace;color:{{ ink40 }};letter-spacing:.06em;text-transform:uppercase">Photo — {{ a.titre }}</div>
+          </div>
+          <div style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ accent }};text-transform:uppercase;margin-bottom:12px">{{ a.categorie }}</div>
+          <div style="font:italic 500 24px/1.25 Newsreader,serif;margin-bottom:10px">{{ a.titre }}</div>
+          <div style="font:400 14px/1.6 'Space Grotesk',sans-serif;color:{{ ink60 }};margin-bottom:14px">{{ a.excerpt }}</div>
+          <div style="font:400 10px/1 'JetBrains Mono',monospace;color:{{ ink40 }};letter-spacing:.06em">{{ a.date }} · {{ a.temps }} de lecture</div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer style="padding:40px;border-top:1px solid {{ hairline }};display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:400 10px/1 'JetBrains Mono',monospace;color:{{ ink40 }};letter-spacing:.04em">
+    <span>© 2026 Mathieu&amp;Co Studio</span>
+    <a href="Home.dc.html" style-hover="{{ navLinkHover }}">Retour à l'accueil</a>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { dark: false, filter: 'Tous', revealed: new Set(), pageProgress: 0, cardHoverIndex: null, cursorX: 0, cursorY: 0 };
+
+  toggleDark = () => this.setState(s => ({ dark: !s.dark }));
+  setFilter = (f) => this.setState({ filter: f });
+  handleCardEnter = (i) => this.setState({ cardHoverIndex: i });
+  handleCardLeave = () => this.setState({ cardHoverIndex: null });
+  handleCursorMove = (e) => this.setState({ cursorX: e.clientX, cursorY: e.clientY });
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const doc = document.documentElement;
+      const range = doc.scrollHeight - doc.clientHeight;
+      const pp = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+      if (Math.abs(pp - this.state.pageProgress) > 0.002) this.setState({ pageProgress: pp });
+      this.checkReveals();
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll, { passive: true });
+    setTimeout(() => this.checkReveals(), 50);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onScroll);
+  }
+  getRevealRef(key) {
+    if (!this._revealRefs) this._revealRefs = {};
+    if (!this._revealRefs[key]) {
+      this._revealRefs[key] = (el) => {
+        if (!this._revealEls) this._revealEls = {};
+        if (el) this._revealEls[key] = el;
+      };
+    }
+    return this._revealRefs[key];
+  }
+  revealStyle(key, idx) {
+    const revealed = this.state.revealed.has(key);
+    const delay = (idx % 6) * 70;
+    return {
+      opacity: revealed ? 1 : 0,
+      transform: revealed ? 'none' : 'translateY(28px)',
+      transition: 'opacity .7s cubic-bezier(.16,1,.3,1) ' + delay + 'ms, transform .7s cubic-bezier(.16,1,.3,1) ' + delay + 'ms',
+    };
+  }
+  checkReveals = () => {
+    if (!this._revealEls) return;
+    const vh = window.innerHeight;
+    let changed = false;
+    const next = new Set(this.state.revealed);
+    Object.keys(this._revealEls).forEach((key) => {
+      if (next.has(key)) return;
+      const el = this._revealEls[key];
+      if (!el || !el.isConnected) return;
+      if (el.getBoundingClientRect().top < vh * 0.92) { next.add(key); changed = true; }
+    });
+    if (changed) this.setState({ revealed: next });
+  };
+
+  allArticles = [
+    { categorie: 'Méthode', titre: 'Choisir son iroko avant de dessiner', excerpt: 'Pourquoi le choix du bois précède le plan, et pas l’inverse.', date: '12 juin 2026', temps: '4 min' },
+    { categorie: 'Chantier', titre: 'Ce que la saison des pluies impose', excerpt: 'Drainage, pentes, débords de toit — les décisions qu’on ne voit pas.', date: '28 mai 2026', temps: '6 min' },
+    { categorie: 'Regard', titre: 'Pourquoi si peu de blanc pur', excerpt: 'La lumière de Cotonou ne pardonne pas le blanc de studio.', date: '09 mai 2026', temps: '3 min' },
+    { categorie: 'Méthode', titre: 'Le patio comme climatiseur', excerpt: 'Retour sur trois villas organisées autour d’un vide central.', date: '22 avril 2026', temps: '5 min' },
+    { categorie: 'Chantier', titre: 'Latérite : de la carrière au mur', excerpt: 'Un matériau local, de son extraction à sa mise en œuvre.', date: '30 mars 2026', temps: '7 min' },
+    { categorie: 'Regard', titre: 'Dessiner pour un client, pas pour un portfolio', excerpt: 'Sur la tentation de l’image spectaculaire.', date: '14 mars 2026', temps: '4 min' },
+  ];
+
+  renderVals() {
+    const d = this.state.dark;
+    const bg = d ? '#14283A' : '#F5F1E8';
+    const ink = d ? '#EFEAE2' : '#1E1B17';
+    const ink60 = d ? 'rgba(239,234,226,.6)' : 'rgba(30,27,23,.6)';
+    const ink40 = d ? 'rgba(239,234,226,.4)' : 'rgba(30,27,23,.4)';
+    const hairline = d ? 'rgba(239,234,226,.14)' : 'rgba(30,27,23,.12)';
+    const accent = d ? '#C9714E' : '#B5502E';
+    const stripe = d ? 'rgba(239,234,226,.06)' : 'rgba(30,27,23,.05)';
+
+    const filter = this.state.filter;
+    const catNames = ['Tous', 'Méthode', 'Chantier', 'Regard'];
+    const categories = catNames.map(label => ({
+      label,
+      select: () => this.setFilter(label),
+      border: filter === label ? accent : hairline,
+      color: filter === label ? accent : ink60,
+    }));
+
+    const filteredArticles = (filter === 'Tous' ? this.allArticles : this.allArticles.filter(a => a.categorie === filter))
+      .map((a, i) => ({
+        ...a,
+        ref: this.getRevealRef('art-' + a.titre),
+        ...this.revealStyle('art-' + a.titre, i),
+        imgScale: this.state.cardHoverIndex === i ? 'scale(1.06)' : 'scale(1)',
+        onEnter: () => this.handleCardEnter(i),
+      }));
+
+    return {
+      dark: d, toggleDark: this.toggleDark, toggleLabel: d ? 'Mode clair' : 'Mode sombre',
+      bg, ink, ink60, ink40, hairline, accent, stripe,
+      navBg: d ? 'rgba(20,40,58,.94)' : 'rgba(245,241,232,.94)',
+      navLinkHover: { color: accent },
+      grainDot: d ? 'rgba(239,234,226,.05)' : 'rgba(30,27,23,.05)',
+      pageProgressPct: Math.round(this.state.pageProgress * 1000) / 10,
+      categories, filteredArticles,
+      cursorLabelOpacity: this.state.cardHoverIndex !== null ? 1 : 0,
+      cursorLabelX: this.state.cursorX,
+      cursorLabelY: this.state.cursorY,
+      handleCardLeave: this.handleCardLeave,
+      handleCursorMove: this.handleCursorMove,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

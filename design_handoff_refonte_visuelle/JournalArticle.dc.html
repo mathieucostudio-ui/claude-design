@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background-color:{{ bg }};background-image:radial-gradient({{ grainDot }} 1px, transparent 1px);background-size:3px 3px;color:{{ ink }};transition:background-color .4s,color .4s;font-family:'Space Grotesk',sans-serif" data-screen-label="Journal — article">
+
+  <div style="position:fixed;top:0;left:0;height:2px;width:{{ pageProgressPct }}%;background:{{ accent }};z-index:60;transition:width .1s linear;pointer-events:none"></div>
+
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;background:{{ navBg }};border-bottom:1px solid {{ hairline }}">
+    <a href="Home.dc.html" style="font:italic 500 21px/1 Newsreader,serif">Mathieu&amp;Co</a>
+    <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap">
+      <a href="Home.dc.html#sommaire" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="{{ navLinkHover }}">Projets</a>
+      <a href="Home.dc.html#studio" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="{{ navLinkHover }}">Studio</a>
+      <a href="Journal.dc.html" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:{{ accent }}">Journal</a>
+      <a href="Contact.dc.html" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="{{ navLinkHover }}">Contact</a>
+      <button onClick="{{ toggleDark }}" style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid {{ hairline }};color:{{ ink }};padding:9px 14px;cursor:pointer">{{ toggleLabel }}</button>
+    </div>
+  </nav>
+
+  <article style="max-width:720px;margin:0 auto;padding:160px 40px 0">
+    <a href="Journal.dc.html" style="font:400 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ ink40 }};text-transform:uppercase" style-hover="{{ navLinkHover }}">← Journal</a>
+    <div style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:{{ accent }};text-transform:uppercase;margin:28px 0 18px">Méthode</div>
+    <h1 style="font:italic 500 clamp(34px,5vw,54px)/1.1 Newsreader,serif;margin:0 0 24px">Choisir son iroko avant de dessiner</h1>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;font:400 11px/1 'JetBrains Mono',monospace;color:{{ ink40 }};letter-spacing:.06em;padding-bottom:32px;border-bottom:1px solid {{ hairline }};margin-bottom:40px">
+      <span>Mathieu — Fondateur</span><span>12 juin 2026</span><span>4 min de lecture</span>
+    </div>
+
+    <div style="position:relative;height:340px;margin-bottom:40px;background:repeating-linear-gradient(120deg,{{ stripe }} 0 16px,transparent 16px 32px)">
+      <div style="position:absolute;left:16px;bottom:12px;font:400 9px/1 'JetBrains Mono',monospace;color:{{ ink40 }};letter-spacing:.06em;text-transform:uppercase">Photo — Grumes d'iroko, dépôt Cotonou</div>
+    </div>
+
+    <div style="font:400 17px/1.85 'Space Grotesk',sans-serif;color:{{ ink }};display:flex;flex-direction:column;gap:22px;padding-bottom:56px">
+      <p style="margin:0;color:{{ ink60 }}">Sur la plupart de nos chantiers, la question du bois arrive trop tard — une fois les ouvertures dessinées, la structure figée. Nous avons pris l'habitude inverse : choisir la grume avant le plan.</p>
+      <p style="margin:0;color:{{ ink60 }}">L'iroko qu'on trouve à Cotonou n'a pas la teinte régulière des catalogues européens. Chaque lot a sa propre densité de veinage, sa réaction propre à l'humidité de saison des pluies. Dessiner avec cette variabilité, plutôt que la corriger, change la façon de détailler une menuiserie extérieure.</p>
+      <div style="border-left:2px solid {{ accent }};padding-left:24px;margin:8px 0">
+        <p style="margin:0;font:italic 500 22px/1.5 Newsreader,serif;color:{{ ink }}">« On ne dessine pas une baie vitrée de la même façon selon qu'elle sera encadrée d'iroko clair ou d'iroko brûlé par le soleil de midi. »</p>
+      </div>
+      <p style="margin:0;color:{{ ink60 }}">C'est un renversement simple mais rarement appliqué : la matière comme point de départ du dessin, pas comme habillage final. Sur Villa Latérite, ce choix a directement dicté la profondeur de la véranda côté piscine.</p>
+    </div>
+  </article>
+
+  <section style="max-width:720px;margin:0 auto;padding:0 40px 100px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid {{ hairline }};padding-top:40px">
+    <a href="JournalArticle.dc.html" style="max-width:280px" style-hover="{{ navLinkHover }}">
+      <div style="font:400 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ ink40 }};text-transform:uppercase;margin-bottom:8px">← Article précédent</div>
+      <div style="font:italic 500 19px/1.2 Newsreader,serif">Pourquoi si peu de blanc pur</div>
+    </a>
+    <a href="JournalArticle.dc.html" style="max-width:280px;text-align:right;margin-left:auto" style-hover="{{ navLinkHover }}">
+      <div style="font:400 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ ink40 }};text-transform:uppercase;margin-bottom:8px">Article suivant →</div>
+      <div style="font:italic 500 19px/1.2 Newsreader,serif">Ce que la saison des pluies impose</div>
+    </a>
+  </section>
+
+  <footer style="padding:40px;border-top:1px solid {{ hairline }};display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:400 10px/1 'JetBrains Mono',monospace;color:{{ ink40 }};letter-spacing:.04em">
+    <span>© 2026 Mathieu&amp;Co Studio</span>
+    <a href="Home.dc.html" style-hover="{{ navLinkHover }}">Retour à l'accueil</a>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { dark: false, pageProgress: 0 };
+  toggleDark = () => this.setState(s => ({ dark: !s.dark }));
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const doc = document.documentElement;
+      const range = doc.scrollHeight - doc.clientHeight;
+      const pp = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+      if (Math.abs(pp - this.state.pageProgress) > 0.002) this.setState({ pageProgress: pp });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+  }
+
+  renderVals() {
+    const d = this.state.dark;
+    const bg = d ? '#14283A' : '#F5F1E8';
+    const ink = d ? '#EFEAE2' : '#1E1B17';
+    const ink60 = d ? 'rgba(239,234,226,.6)' : 'rgba(30,27,23,.6)';
+    const ink40 = d ? 'rgba(239,234,226,.4)' : 'rgba(30,27,23,.4)';
+    const hairline = d ? 'rgba(239,234,226,.14)' : 'rgba(30,27,23,.12)';
+    const accent = d ? '#C9714E' : '#B5502E';
+    const stripe = d ? 'rgba(239,234,226,.06)' : 'rgba(30,27,23,.05)';
+
+    return {
+      dark: d, toggleDark: this.toggleDark, toggleLabel: d ? 'Mode clair' : 'Mode sombre',
+      bg, ink, ink60, ink40, hairline, accent, stripe,
+      navBg: d ? 'rgba(20,40,58,.94)' : 'rgba(245,241,232,.94)',
+      navLinkHover: { color: accent },
+      grainDot: d ? 'rgba(239,234,226,.05)' : 'rgba(30,27,23,.05)',
+      pageProgressPct: Math.round(this.state.pageProgress * 1000) / 10,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

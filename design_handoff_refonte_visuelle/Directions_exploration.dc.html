@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Piazzolla:wght@400;500;600&family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDEAE3;font-family:Archivo,sans-serif}
+.dv-turn{padding:56px 48px 40px;scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:14px;margin:0 0 8px}
+.dv-tid{font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;background:#1A1A1A;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 16px/1.2 Archivo,sans-serif;color:#1A1A1A}
+.dv-tsub{font:400 13px/1.5 Archivo,sans-serif;color:rgba(0,0,0,.55);max-width:640px;margin:0 0 32px}
+.dv-opts{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.dv-oid{font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;background:rgba(0,0,0,.08);color:#1A1A1A;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:9px;font:400 12px/1.3 Archivo,sans-serif;color:rgba(0,0,0,.55)}
+.dv-card{width:460px;max-width:100%;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.1),0 12px 32px rgba(0,0,0,.08);overflow:hidden}
+.dv-opt:target .dv-oid{background:#B5502E;color:#fff}
+.dv-next{margin:28px 0 0;font:12px/1.6 Archivo,sans-serif;color:rgba(0,0,0,.5)}
+.dv-next a{color:#B5502E}
+.swrow{display:flex;gap:0}
+.sw{flex:1;height:64px;display:flex;align-items:flex-end;padding:6px 8px}
+.swlabel{font:500 9px ui-monospace,"JetBrains Mono",monospace;letter-spacing:.02em}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Mix de <a class="dv-oid" href="#1a">1a</a> + <a class="dv-oid" href="#1c">1c</a></span></div>
+<p class="dv-tsub">On garde de 1a le papier/encre chaud, le vocabulaire technique (cotes, mono, hors-texte) et l'inversion en bleu de calque pour le mode sombre. On garde de 1c la retenue chromatique — un seul accent, jamais des blocs de couleur — et l'assise géométrique pour l'UI. Un accent unique (latérite) traverse les deux modes comme signature.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Épure de calque — direction retenue</div>
+<div class="dv-card" style="width:940px;background:#F5F1E8">
+
+  <div style="padding:30px 30px 22px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:16px">
+    <div>
+      <div style="font:italic 500 46px/1.05 Newsreader,serif;color:#1E1B17;margin-bottom:6px">Mathieu&amp;Co</div>
+      <div style="font:500 10px/1.4 'JetBrains Mono',monospace;letter-spacing:.14em;color:#B5502E;text-transform:uppercase">Architecture · Design d'intérieur · Cotonou, Bénin</div>
+    </div>
+    <div style="font:500 11px/1.5 'Space Grotesk',sans-serif;letter-spacing:.08em;color:#1E1B17;text-transform:uppercase;display:flex;gap:22px">
+      <span>Projets</span><span>Studio</span><span>Contact</span>
+    </div>
+  </div>
+
+  <div class="swrow">
+    <div class="sw" style="background:#F5F1E8;color:#1E1B17;border-top:1px solid #e3ddcd"><span class="swlabel">Papier<br>F5F1E8</span></div>
+    <div class="sw" style="background:#1E1B17;color:#F5F1E8"><span class="swlabel">Encre<br>1E1B17</span></div>
+    <div class="sw" style="background:#B5502E;color:#F5F1E8"><span class="swlabel">Latérite (accent unique)<br>B5502E</span></div>
+    <div class="sw" style="background:#14283A;color:#EFEAE2"><span class="swlabel">Bleu de calque<br>14283A</span></div>
+    <div class="sw" style="background:#EFEAE2;color:#14283A"><span class="swlabel">Blanc de calque<br>EFEAE2</span></div>
+  </div>
+
+  <div style="display:flex">
+    <div style="position:relative;flex:1;height:280px;background:#F5F1E8;overflow:hidden;border-right:1px solid #e3ddcd">
+      <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(30,27,23,.05) 0 1px,transparent 1px 30px),repeating-linear-gradient(0deg,rgba(30,27,23,.05) 0 1px,transparent 1px 30px)"></div>
+      <div style="position:absolute;left:24px;top:20px;font:9px/1 'Space Grotesk',sans-serif;color:rgba(30,27,23,.45);letter-spacing:.12em;text-transform:uppercase">Mode clair</div>
+      <div style="position:absolute;left:24px;top:56px;width:110px;height:1px;background:#B5502E"></div>
+      <div style="position:absolute;left:24px;top:52px;width:1px;height:9px;background:#B5502E"></div>
+      <div style="position:absolute;left:134px;top:52px;width:1px;height:9px;background:#B5502E"></div>
+      <div style="position:absolute;left:24px;top:62px;font:500 8px/1 'JetBrains Mono',monospace;color:#B5502E;letter-spacing:.05em">320&nbsp;M²</div>
+      <div style="position:absolute;left:24px;right:24px;top:92px;bottom:88px;background:repeating-linear-gradient(135deg,rgba(30,27,23,.06) 0 2px,transparent 2px 11px)"></div>
+      <div style="position:absolute;left:24px;bottom:64px;font:9px/1 'JetBrains Mono',monospace;color:rgba(30,27,23,.4);letter-spacing:.08em">PHOTO — VILLA, FIDJROSSÈ</div>
+      <div style="position:absolute;left:24px;bottom:24px;font:italic 500 24px/1.1 Newsreader,serif;color:#1E1B17">Villa F. — séjour &amp; patio</div>
+    </div>
+    <div style="position:relative;flex:1;height:280px;background:#14283A;overflow:hidden">
+      <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(239,234,226,.06) 0 1px,transparent 1px 30px),repeating-linear-gradient(0deg,rgba(239,234,226,.06) 0 1px,transparent 1px 30px)"></div>
+      <div style="position:absolute;left:24px;top:20px;font:9px/1 'Space Grotesk',sans-serif;color:rgba(239,234,226,.5);letter-spacing:.12em;text-transform:uppercase">Mode sombre — même plan, en négatif</div>
+      <div style="position:absolute;left:24px;top:56px;width:110px;height:1px;background:#C9714E"></div>
+      <div style="position:absolute;left:24px;top:52px;width:1px;height:9px;background:#C9714E"></div>
+      <div style="position:absolute;left:134px;top:52px;width:1px;height:9px;background:#C9714E"></div>
+      <div style="position:absolute;left:24px;top:62px;font:500 8px/1 'JetBrains Mono',monospace;color:#C9714E;letter-spacing:.05em">320&nbsp;M²</div>
+      <div style="position:absolute;left:24px;right:24px;top:92px;bottom:88px;background:repeating-linear-gradient(135deg,rgba(239,234,226,.08) 0 2px,transparent 2px 11px)"></div>
+      <div style="position:absolute;left:24px;bottom:64px;font:9px/1 'JetBrains Mono',monospace;color:rgba(239,234,226,.45);letter-spacing:.08em">PHOTO — VILLA, FIDJROSSÈ</div>
+      <div style="position:absolute;left:24px;bottom:24px;font:italic 500 24px/1.1 Newsreader,serif;color:#EFEAE2">Villa F. — séjour &amp; patio</div>
+    </div>
+  </div>
+
+  <div style="padding:22px 30px 28px;background:#EDE7DA">
+    <p style="margin:0;font:400 13px/1.65 Archivo,sans-serif;color:#3A342C">Un seul accent (latérite) porte toute la couleur du site — jamais de blocs teintés, jamais de second accent. Le mode sombre n'est pas un simple inversion technique : c'est littéralement le même plan lu en bleu de calque, ce qui donne au studio une signature immédiatement reconnaissable et cohérente avec le geste réel d'un architecte.</p>
+    <p style="margin:12px 0 0;font:400 13px/1.65 Archivo,sans-serif;color:#3A342C">Système typographique à trois niveaux : Newsreader italique pour les titres de projet (chaleur, écriture manuscrite de plan), Space Grotesk pour la navigation et l'UI (assise géométrique, confiance), JetBrains Mono pour les cotes/légendes/labels (précision technique). Grandes zones d'image tenues au silence — la retenue de 1c appliquée au vocabulaire de plan de 1a.</p>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Pour continuer : « je valide <a href="#2a">2a</a>, passe aux tokens » · « ajuste l'accent » · « montre-moi une page complète »</p>
+</section>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">3 directions visuelles — Mathieu&amp;Co Studio</span></div>
+<p class="dv-tsub">Niveau moodboard/concept : palette, typographie, ton, ambiance. Pas encore de mise en page complète — on valide la direction avant de construire les pages. Chaque direction inclut un mode clair et un mode sombre.</p>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Plan Masse — éditorial de calque</div>
+<div class="dv-card" style="background:#F5F1E8">
+  <div style="padding:28px 26px 24px">
+    <div style="font:italic 500 44px/1.05 Newsreader,serif;color:#211D19;margin-bottom:6px">Mathieu&amp;Co</div>
+    <div style="font:500 10px/1.4 'JetBrains Mono',monospace;letter-spacing:.14em;color:#B5502E;text-transform:uppercase">Architecture · Design d'intérieur · Cotonou</div>
+  </div>
+  <div class="swrow">
+    <div class="sw" style="background:#F5F1E8;color:#211D19"><span class="swlabel">Papier<br>F5F1E8</span></div>
+    <div class="sw" style="background:#211D19;color:#F5F1E8"><span class="swlabel">Encre<br>211D19</span></div>
+    <div class="sw" style="background:#B5502E;color:#F5F1E8"><span class="swlabel">Latérite<br>B5502E</span></div>
+    <div class="sw" style="background:#C9A876;color:#211D19"><span class="swlabel">Laiton<br>C9A876</span></div>
+  </div>
+  <div style="position:relative;height:230px;background:#211D19;overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(245,241,232,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,rgba(245,241,232,.05) 0 1px,transparent 1px 28px)"></div>
+    <div style="position:absolute;left:26px;top:22px;right:26px;height:1px;background:rgba(245,241,232,.25)"></div>
+    <div style="position:absolute;left:26px;top:22px;bottom:22px;width:1px;background:rgba(245,241,232,.25)"></div>
+    <div style="position:absolute;right:26px;top:22px;bottom:22px;width:1px;background:rgba(245,241,232,.25)"></div>
+    <div style="position:absolute;left:26px;top:60px;width:120px;height:1px;background:#B5502E"></div>
+    <div style="position:absolute;left:26px;top:56px;width:1px;height:9px;background:#B5502E"></div>
+    <div style="position:absolute;left:146px;top:56px;width:1px;height:9px;background:#B5502E"></div>
+    <div style="position:absolute;left:26px;top:66px;font:500 8px/1 'JetBrains Mono',monospace;color:#B5502E;letter-spacing:.05em">9,40 M</div>
+    <div style="position:absolute;left:26px;bottom:52px;right:26px;top:100px;background:repeating-linear-gradient(135deg,rgba(245,241,232,.07) 0 2px,transparent 2px 10px)"></div>
+    <div style="position:absolute;left:26px;bottom:52px;font:9px/1 'JetBrains Mono',monospace;color:rgba(245,241,232,.4);letter-spacing:.08em">PHOTO — VILLA, FIDJROSSÈ</div>
+    <div style="position:absolute;left:26px;bottom:24px;font:italic 500 22px/1 Newsreader,serif;color:#F5F1E8">Villa F. — 320&nbsp;m²</div>
+  </div>
+  <div class="swrow" style="height:34px">
+    <div class="sw" style="background:#1B3A5C;color:#EAF2F5;height:34px;align-items:center"><span class="swlabel">Bleu de calque · 1B3A5C</span></div>
+    <div class="sw" style="background:#EAF2F5;color:#1B3A5C;height:34px;align-items:center"><span class="swlabel">Blanc de calque · EAF2F5</span></div>
+  </div>
+  <div style="padding:20px 26px 26px;background:#EDE7DA">
+    <p style="margin:0;font:400 13px/1.6 Archivo,sans-serif;color:#3A342C">Le site se pense comme un carnet de calques : papier chaud, hors-texte à l'encre, cotes et légendes en monospace comme sur un plan d'exécution. En mode sombre, le site s'inverse littéralement en bleu de calque — le même dessin, en négatif.</p>
+    <p style="margin:12px 0 0;font:400 13px/1.6 Archivo,sans-serif;color:#3A342C">Parle à des clients qui veulent comprendre le geste architectural, pas seulement le voir : promoteurs et particuliers exigeants, sensibles à la précision. Émotion : confiance calme, la même que devant un plan bien dessiné. La plupart des studios de la région vendent du rendu léché ; ici on assume le dessin technique comme matière première — différenciant et proche du vrai métier de Mathieu.</p>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Latérite — modernisme tropical chaleureux</div>
+<div class="dv-card" style="background:#F3ECE1">
+  <div style="padding:28px 26px 24px">
+    <div style="font:500 44px/1.05 Piazzolla,serif;color:#2A2015;margin-bottom:6px">Mathieu&amp;Co</div>
+    <div style="font:500 10px/1.4 Archivo,sans-serif;letter-spacing:.16em;color:#B54B2A;text-transform:uppercase">Architecture · Design d'intérieur · Cotonou</div>
+  </div>
+  <div class="swrow">
+    <div class="sw" style="background:#F3ECE1;color:#2A2015"><span class="swlabel">Ivoire<br>F3ECE1</span></div>
+    <div class="sw" style="background:#2A2015;color:#F3ECE1"><span class="swlabel">Iroko<br>2A2015</span></div>
+    <div class="sw" style="background:#B54B2A;color:#F3ECE1"><span class="swlabel">Latérite<br>B54B2A</span></div>
+    <div class="sw" style="background:#6E7F5C;color:#F3ECE1"><span class="swlabel">Sauge<br>6E7F5C</span></div>
+  </div>
+  <div style="position:relative;height:230px;background:#B54B2A;overflow:hidden">
+    <div style="position:absolute;left:0;right:0;top:0;height:150px;background:repeating-linear-gradient(100deg,rgba(42,32,21,.18) 0 14px,rgba(42,32,21,.05) 14px 28px)"></div>
+    <div style="position:absolute;left:26px;top:60px;font:9px/1 Archivo,sans-serif;color:rgba(243,236,225,.75);letter-spacing:.1em;text-transform:uppercase">Photo — Salon, Akogbato</div>
+    <div style="position:absolute;left:26px;bottom:26px;right:26px">
+      <div style="font:500 26px/1.1 Piazzolla,serif;color:#F3ECE1">Résidence A. — Séjour &amp; véranda</div>
+      <div style="margin-top:8px;font:500 9px/1 Archivo,sans-serif;color:#F3ECE1;letter-spacing:.1em;text-transform:uppercase">180&nbsp;m² · Iroko &amp; latérite · Akogbato</div>
+    </div>
+  </div>
+  <div class="swrow" style="height:34px">
+    <div class="sw" style="background:#1E1712;color:#F3ECE1;height:34px;align-items:center"><span class="swlabel">Umbre · 1E1712</span></div>
+    <div class="sw" style="background:#F3ECE1;color:#1E1712;height:34px;align-items:center"><span class="swlabel">Ivoire chaud · F3ECE1</span></div>
+  </div>
+  <div style="padding:20px 26px 26px;background:#EBE2D2">
+    <p style="margin:0;font:400 13px/1.6 Archivo,sans-serif;color:#3A2E20">Direction ancrée dans la vraie matière du studio : stuc beige, bois iroko, latérite, verdure tropicale — le ton "accueillant" prend le pas sur le "luxe froid". Grandes images pleine largeur, légendes généreuses, écriture proche du reportage (esprit étude de cas Behance).</p>
+    <p style="margin:12px 0 0;font:400 13px/1.6 Archivo,sans-serif;color:#3A2E20">Parle autant aux particuliers qu'aux professionnels : on se sent reçu, pas seulement impressionné. Émotion : hospitalité, chaleur du climat et de la lumière. Différenciant face aux studios qui copient le blanc minimal international — ici l'Afrique de l'Ouest est une matière assumée, pas un décor.</p>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Contour — minimalisme de galerie</div>
+<div class="dv-card" style="background:#FAFAF8">
+  <div style="padding:28px 26px 24px">
+    <div style="font:700 44px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#1A1A1A;margin-bottom:6px">Mathieu&amp;Co</div>
+    <div style="font:500 10px/1.4 'Space Grotesk',sans-serif;letter-spacing:.16em;color:#1A1A1A;text-transform:uppercase">Architecture — Design d'intérieur — Cotonou</div>
+  </div>
+  <div class="swrow">
+    <div class="sw" style="background:#FAFAF8;color:#1A1A1A;border:1px solid #e6e6e2"><span class="swlabel">Papier<br>FAFAF8</span></div>
+    <div class="sw" style="background:#1A1A1A;color:#FAFAF8"><span class="swlabel">Graphite<br>1A1A1A</span></div>
+    <div class="sw" style="background:#C9A876;color:#1A1A1A"><span class="swlabel">Sable<br>C9A876</span></div>
+  </div>
+  <div style="position:relative;height:230px;background:#1A1A1A;overflow:hidden">
+    <div style="position:absolute;left:0;top:0;right:0;bottom:56px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 16px,transparent 16px 32px)"></div>
+    <div style="position:absolute;left:26px;top:20px;font:9px/1 'Space Grotesk',sans-serif;color:rgba(250,250,248,.5);letter-spacing:.12em;text-transform:uppercase">Photo — Piscine, Sémè Kpodji</div>
+    <div style="position:absolute;left:26px;bottom:0;right:26px;height:56px;display:flex;align-items:center;justify-content:space-between">
+      <div style="font:600 20px/1.1 'Space Grotesk',sans-serif;color:#FAFAF8">Bassin S. — Espace extérieur</div>
+      <div style="width:34px;height:2px;background:#C9A876"></div>
+    </div>
+  </div>
+  <div class="swrow" style="height:34px">
+    <div class="sw" style="background:#0A0A0A;color:#F2F2F0;height:34px;align-items:center"><span class="swlabel">Noir · 0A0A0A</span></div>
+    <div class="sw" style="background:#F2F2F0;color:#0A0A0A;height:34px;align-items:center"><span class="swlabel">Blanc cassé · F2F2F0</span></div>
+  </div>
+  <div style="padding:20px 26px 26px;background:#F0F0EC">
+    <p style="margin:0;font:400 13px/1.6 Archivo,sans-serif;color:#2A2A28">Presque tout en noir/blanc/greige, une seule couleur signature (le sable du logo) utilisée avec parcimonie — un trait, un point, jamais plus. Grande typo géométrique, images pleine page, silence visuel assumé façon studio de renom (Pentagram, SiteInspire).</p>
+    <p style="margin:12px 0 0;font:400 13px/1.6 Archivo,sans-serif;color:#2A2A28">Parle à une clientèle internationale, avertie en design (promoteurs, projets vitrines). Émotion : admiration silencieuse, confiance par la retenue. Différenciant car la plupart des concurrents locaux surchargent en couleur et en texture — ici la radicalité du vide devient la signature.</p>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Pour continuer : « je valide <a href="#1a">1a</a> » · « je valide <a href="#1b">1b</a> » · « je valide <a href="#1c">1c</a> » · « mélange <a href="#1a">1a</a> et <a href="#1b">1b</a> » · « propose d'autres directions »</p>
+</section>
+
+</x-dc>
+</body>
+</html>

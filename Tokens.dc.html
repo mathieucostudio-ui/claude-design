@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+* {box-sizing:border-box}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:{{ bg }};color:{{ ink }};transition:background .4s,color .4s;font-family:'Space Grotesk',sans-serif">
+
+  <div style="position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:{{ bg }};border-bottom:1px solid {{ hairline }}">
+    <div style="font:italic 500 22px/1 Newsreader,serif">Design Tokens — Épure de calque</div>
+    <button onClick="{{ toggleDark }}" style="font:500 10px/1 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid {{ hairline }};color:{{ ink }};padding:10px 16px;cursor:pointer">{{ toggleLabel }}</button>
+  </div>
+
+  <div style="max-width:1080px;margin:0 auto;padding:56px 40px 120px">
+
+    <p style="font:400 15px/1.7 'Space Grotesk',sans-serif;color:{{ ink60 }};max-width:640px;margin:0 0 64px">Mix validé de <b>Plan Masse</b> (papier/encre, cotes techniques, inversion en bleu de calque) et <b>Contour</b> (un seul accent, retenue géométrique). Les tokens ci-dessous sont pensés comme des variables sémantiques — mêmes noms en clair et en sombre, seules les valeurs changent (pattern <code style="font-family:'JetBrains Mono',monospace;background:{{ hairline }};padding:2px 5px">darkMode:'class'</code> de Tailwind).</p>
+
+    <section style="margin-bottom:72px">
+      <div style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:{{ accent }};margin-bottom:20px">01 — Couleur</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:{{ hairline }}">
+        <sc-for list="{{ colorTokens }}" as="c" hint-placeholder-count="7">
+          <div style="background:{{ bg }};padding:22px 20px">
+            <div style="height:64px;background:{{ c.swatch }};border:1px solid {{ hairline }};margin-bottom:14px"></div>
+            <div style="font:500 13px/1.3 'Space Grotesk',sans-serif">{{ c.name }}</div>
+            <div style="font:400 11px/1.6 'JetBrains Mono',monospace;color:{{ ink60 }}">{{ c.value }}</div>
+            <div style="font:400 10px/1.6 'JetBrains Mono',monospace;color:{{ ink40 }}">--{{ c.varname }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="margin-bottom:72px">
+      <div style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:{{ accent }};margin-bottom:20px">02 — Typographie</div>
+
+      <div style="display:flex;flex-direction:column;gap:0;border-top:1px solid {{ hairline }}">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid {{ hairline }}">
+          <div style="font:italic 500 64px/1.05 Newsreader,serif">Mathieu&amp;Co</div>
+          <div style="font:400 11px/1.7 'JetBrains Mono',monospace;color:{{ ink60 }};text-align:right">Display — Newsreader<br>italic 500 · 64px / 1.05<br>titres de section &amp; noms de projet</div>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid {{ hairline }}">
+          <div style="font:italic 500 32px/1.15 Newsreader,serif">Villa F. — séjour &amp; patio</div>
+          <div style="font:400 11px/1.7 'JetBrains Mono',monospace;color:{{ ink60 }};text-align:right">Display S — Newsreader<br>italic 500 · 32px / 1.15<br>titres de carte, sous-titres</div>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid {{ hairline }}">
+          <div style="font:500 15px/1.5 'Space Grotesk',sans-serif;letter-spacing:.02em">Projets · Studio · Journal · Contact</div>
+          <div style="font:400 11px/1.7 'JetBrains Mono',monospace;color:{{ ink60 }};text-align:right">UI — Space Grotesk<br>500 · 15px<br>navigation, boutons, labels</div>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid {{ hairline }}">
+          <div style="font:400 16px/1.75 'Space Grotesk',sans-serif;color:{{ ink }};max-width:520px">Corps de texte courant : descriptions de projet, paragraphes du Studio, articles du Journal.</div>
+          <div style="font:400 11px/1.7 'JetBrains Mono',monospace;color:{{ ink60 }};text-align:right">Body — Space Grotesk<br>400 · 16px / 1.75</div>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid {{ hairline }}">
+          <div style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:{{ accent }}">320 M² · Villa · Piscine</div>
+          <div style="font:400 11px/1.7 'JetBrains Mono',monospace;color:{{ ink60 }};text-align:right">Mono — JetBrains Mono<br>500 · 11px · tracking .14em<br>cotes, légendes photo, meta</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-bottom:72px">
+      <div style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:{{ accent }};margin-bottom:20px">03 — Espacement &amp; rayon</div>
+      <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+        <sc-for list="{{ spaceTokens }}" as="s" hint-placeholder-count="8">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+            <div style="width:{{ s.px }}px;height:{{ s.px }}px;background:{{ accent }};max-height:96px;max-width:96px"></div>
+            <div style="font:400 10px/1 'JetBrains Mono',monospace;color:{{ ink60 }}">{{ s.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font:400 13px/1.7 'Space Grotesk',sans-serif;color:{{ ink60 }};max-width:560px">Rayon : <b>2px</b> partout (boutons, champs, cartes) — jamais arrondi. Le vocabulaire vient du dessin technique, pas du logiciel.</p>
+    </section>
+
+    <section style="margin-bottom:72px">
+      <div style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:{{ accent }};margin-bottom:20px">04 — Mouvement</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:{{ hairline }}">
+        <div style="background:{{ bg }};padding:24px;display:flex;flex-direction:column;gap:14px">
+          <div style="font:500 13px/1.3 'Space Grotesk',sans-serif">Trait de cote — hover</div>
+          <div style="height:2px;width:{{ hoverW }}px;background:{{ accent }};transition:width .5s cubic-bezier(.16,1,.3,1)" onMouseEnter="{{ growLine }}" onMouseLeave="{{ shrinkLine }}"></div>
+          <div style="font:400 10px/1.6 'JetBrains Mono',monospace;color:{{ ink40 }}">survolez la ligne — 500ms · ease-out</div>
+        </div>
+        <div style="background:{{ bg }};padding:24px">
+          <div style="font:500 13px/1.3 'Space Grotesk',sans-serif;margin-bottom:6px">Reveal — fade-up</div>
+          <div style="font:400 11px/1.7 'JetBrains Mono',monospace;color:{{ ink60 }}">opacity 0→1, translateY 18px→0<br>600ms · cubic-bezier(.16,1,.3,1)<br>déclenché au scroll, en cascade (80ms de décalage)</div>
+        </div>
+        <div style="background:{{ bg }};padding:24px">
+          <div style="font:500 13px/1.3 'Space Grotesk',sans-serif;margin-bottom:6px">Lightbox — cross-fade</div>
+          <div style="font:400 11px/1.7 'JetBrains Mono',monospace;color:{{ ink60 }}">opacity cross-fade 320ms<br>image suivante scale 1.02→1</div>
+        </div>
+        <div style="background:{{ bg }};padding:24px">
+          <div style="font:500 13px/1.3 'Space Grotesk',sans-serif;margin-bottom:6px">Bascule clair/sombre</div>
+          <div style="font:400 11px/1.7 'JetBrains Mono',monospace;color:{{ ink60 }}">background+color transition 400ms<br>« le même plan, en négatif »</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:{{ accent }};margin-bottom:20px">05 — À copier dans le repo</div>
+      <div style="font:400 11px/1.5 'JetBrains Mono',monospace;color:{{ ink60 }};margin-bottom:10px">tailwind.config.ts — theme.extend</div>
+      <pre style="background:{{ bgAlt }};border:1px solid {{ hairline }};padding:20px 22px;overflow:auto;font:400 12px/1.65 'JetBrains Mono',monospace;color:{{ ink }};margin:0 0 32px">{{ tailwindSnippet }}</pre>
+      <div style="font:400 11px/1.5 'JetBrains Mono',monospace;color:{{ ink60 }};margin-bottom:10px">globals.css — variables sémantiques</div>
+      <pre style="background:{{ bgAlt }};border:1px solid {{ hairline }};padding:20px 22px;overflow:auto;font:400 12px/1.65 'JetBrains Mono',monospace;color:{{ ink }};margin:0">{{ cssSnippet }}</pre>
+    </section>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { dark: false, hoverW: 24 };
+
+  toggleDark = () => this.setState(s => ({ dark: !s.dark }));
+  growLine = () => this.setState({ hoverW: 96 });
+  shrinkLine = () => this.setState({ hoverW: 24 });
+
+  renderVals() {
+    const d = this.state.dark;
+    const bg = d ? '#14283A' : '#F5F1E8';
+    const bgAlt = d ? '#0F2030' : '#EDE7DA';
+    const ink = d ? '#EFEAE2' : '#1E1B17';
+    const accent = d ? '#C9714E' : '#B5502E';
+
+    const colorTokens = d ? [
+      { name: 'Bleu de calque', value: '#14283A', varname: 'bg', swatch: '#14283A' },
+      { name: 'Bleu de calque — alt', value: '#0F2030', varname: 'bg-alt', swatch: '#0F2030' },
+      { name: 'Blanc de calque', value: '#EFEAE2', varname: 'ink', swatch: '#EFEAE2' },
+      { name: 'Encre 60%', value: 'rgba(239,234,226,.6)', varname: 'ink-60', swatch: 'rgba(239,234,226,.6)' },
+      { name: 'Encre 40%', value: 'rgba(239,234,226,.4)', varname: 'ink-40', swatch: 'rgba(239,234,226,.4)' },
+      { name: 'Hairline', value: 'rgba(239,234,226,.14)', varname: 'hairline', swatch: 'rgba(239,234,226,.14)' },
+      { name: 'Accent — Latérite (sombre)', value: '#C9714E', varname: 'accent', swatch: '#C9714E' },
+    ] : [
+      { name: 'Papier', value: '#F5F1E8', varname: 'bg', swatch: '#F5F1E8' },
+      { name: 'Papier — alt', value: '#EDE7DA', varname: 'bg-alt', swatch: '#EDE7DA' },
+      { name: 'Encre', value: '#1E1B17', varname: 'ink', swatch: '#1E1B17' },
+      { name: 'Encre 60%', value: 'rgba(30,27,23,.6)', varname: 'ink-60', swatch: 'rgba(30,27,23,.6)' },
+      { name: 'Encre 40%', value: 'rgba(30,27,23,.4)', varname: 'ink-40', swatch: 'rgba(30,27,23,.4)' },
+      { name: 'Hairline', value: 'rgba(30,27,23,.12)', varname: 'hairline', swatch: 'rgba(30,27,23,.12)' },
+      { name: 'Accent — Latérite', value: '#B5502E', varname: 'accent', swatch: '#B5502E' },
+    ];
+
+    const spaceTokens = [4,8,12,16,24,32,48,64].map(px => ({ px, label: px + 'px' }));
+
+    const tailwindSnippet = `module.exports = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        paper:  { DEFAULT: '#F5F1E8', alt: '#EDE7DA' },
+        ink:    { DEFAULT: '#1E1B17', 60: 'rgba(30,27,23,.6)', 40: 'rgba(30,27,23,.4)' },
+        hairline: 'rgba(30,27,23,.12)',
+        accent: { DEFAULT: '#B5502E', soft: '#C9714E' },
+        blueprint: { DEFAULT: '#14283A', alt: '#0F2030' },
+      },
+      fontFamily: {
+        display: ['Newsreader', 'serif'],
+        ui:      ['"Space Grotesk"', 'sans-serif'],
+        mono:    ['"JetBrains Mono"', 'monospace'],
+      },
+      borderRadius: { DEFAULT: '2px' },
+      transitionTimingFunction: { reveal: 'cubic-bezier(.16,1,.3,1)' },
+      transitionDuration: { reveal: '600ms' },
+    },
+  },
+};`;
+
+    const cssSnippet = `:root {
+  --bg: #F5F1E8;
+  --bg-alt: #EDE7DA;
+  --ink: #1E1B17;
+  --ink-60: rgba(30,27,23,.6);
+  --ink-40: rgba(30,27,23,.4);
+  --hairline: rgba(30,27,23,.12);
+  --accent: #B5502E;
+  --radius: 2px;
+  --ease-reveal: cubic-bezier(.16,1,.3,1);
+  --dur-reveal: 600ms;
+}
+.dark {
+  --bg: #14283A;
+  --bg-alt: #0F2030;
+  --ink: #EFEAE2;
+  --ink-60: rgba(239,234,226,.6);
+  --ink-40: rgba(239,234,226,.4);
+  --hairline: rgba(239,234,226,.14);
+  --accent: #C9714E;
+}`;
+
+    return {
+      dark: d,
+      toggleDark: this.toggleDark,
+      toggleLabel: d ? 'Mode clair' : 'Mode sombre',
+      bg, bgAlt, ink, accent,
+      ink60: d ? 'rgba(239,234,226,.6)' : 'rgba(30,27,23,.6)',
+      ink40: d ? 'rgba(239,234,226,.4)' : 'rgba(30,27,23,.4)',
+      hairline: d ? 'rgba(239,234,226,.14)' : 'rgba(30,27,23,.12)',
+      colorTokens, spaceTokens,
+      hoverW: this.state.hoverW,
+      growLine: this.growLine,
+      shrinkLine: this.shrinkLine,
+      tailwindSnippet, cssSnippet,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

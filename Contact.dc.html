@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+input,select,textarea{font-family:'Space Grotesk',sans-serif}
+input::placeholder,textarea::placeholder{opacity:.5}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background-color:{{ bg }};background-image:radial-gradient({{ grainDot }} 1px, transparent 1px);background-size:3px 3px;color:{{ ink }};transition:background-color .4s,color .4s;font-family:'Space Grotesk',sans-serif" data-screen-label="Contact">
+
+  <div style="position:fixed;top:0;left:0;height:2px;width:{{ pageProgressPct }}%;background:{{ accent }};z-index:60;transition:width .1s linear;pointer-events:none"></div>
+
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;background:{{ navBg }};border-bottom:1px solid {{ hairline }}">
+    <a href="Home.dc.html" style="font:italic 500 21px/1 Newsreader,serif">Mathieu&amp;Co</a>
+    <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap">
+      <a href="Home.dc.html#sommaire" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="{{ navLinkHover }}">Projets</a>
+      <a href="Home.dc.html#studio" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="{{ navLinkHover }}">Studio</a>
+      <a href="Journal.dc.html" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase" style-hover="{{ navLinkHover }}">Journal</a>
+      <a href="Contact.dc.html" style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:{{ accent }}">Contact</a>
+      <button onClick="{{ toggleDark }}" style="font:500 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid {{ hairline }};color:{{ ink }};padding:9px 14px;cursor:pointer">{{ toggleLabel }}</button>
+    </div>
+  </nav>
+
+  <section style="padding:160px 40px 100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:64px;max-width:1180px;margin:0 auto">
+
+    <div>
+      <div style="font:italic 500 clamp(40px,5.5vw,64px)/1.05 Newsreader,serif;margin-bottom:24px">Discutons de<br>votre projet</div>
+      <p style="font:400 16px/1.75 'Space Grotesk',sans-serif;color:{{ ink60 }};max-width:420px;margin-bottom:48px">Villa, aménagement intérieur, local commercial — décrivez votre projet, nous revenons vers vous sous 48h.</p>
+
+      <div style="display:flex;flex-direction:column;gap:0;border-top:1px solid {{ hairline }}">
+        <div style="display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid {{ hairline }}">
+          <span style="font:400 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:{{ ink40 }};text-transform:uppercase">Email</span>
+          <span style="font:500 13px/1.4 'Space Grotesk',sans-serif">contact@mathieuandco.studio</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid {{ hairline }}">
+          <span style="font:400 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:{{ ink40 }};text-transform:uppercase">Téléphone</span>
+          <span style="font:500 13px/1.4 'Space Grotesk',sans-serif">+229 00 00 00 00</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid {{ hairline }}">
+          <span style="font:400 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:{{ ink40 }};text-transform:uppercase">Studio</span>
+          <span style="font:500 13px/1.4 'Space Grotesk',sans-serif">Cotonou, Bénin</span>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{ !submitted }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ handleSubmit }}" style="display:flex;flex-direction:column;gap:22px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px">
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font:400 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ ink40 }};text-transform:uppercase">Nom</span>
+            <input type="text" required="" placeholder="Votre nom" style="background:none;border:none;border-bottom:1px solid {{ hairline }};color:{{ ink }};font-size:15px;padding:8px 0;outline:none"/>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font:400 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ ink40 }};text-transform:uppercase">Email</span>
+            <input type="email" required="" placeholder="vous@exemple.com" style="background:none;border:none;border-bottom:1px solid {{ hairline }};color:{{ ink }};font-size:15px;padding:8px 0;outline:none"/>
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px">
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font:400 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ ink40 }};text-transform:uppercase">Téléphone</span>
+            <input type="tel" placeholder="+229 …" style="background:none;border:none;border-bottom:1px solid {{ hairline }};color:{{ ink }};font-size:15px;padding:8px 0;outline:none"/>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font:400 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ ink40 }};text-transform:uppercase">Type de projet</span>
+            <select style="background:{{ bg }};border:none;border-bottom:1px solid {{ hairline }};color:{{ ink }};font-size:15px;padding:8px 0;outline:none">
+              <option>Villa / résidence</option>
+              <option>Design intérieur</option>
+              <option>Local commercial</option>
+              <option>Immeuble collectif</option>
+              <option>Autre</option>
+            </select>
+          </label>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:8px">
+          <span style="font:400 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ ink40 }};text-transform:uppercase">Budget indicatif</span>
+          <select style="background:{{ bg }};border:none;border-bottom:1px solid {{ hairline }};color:{{ ink }};font-size:15px;padding:8px 0;outline:none">
+            <option>Moins de 20M FCFA</option>
+            <option>20 – 50M FCFA</option>
+            <option>50 – 100M FCFA</option>
+            <option>Plus de 100M FCFA</option>
+            <option>À définir ensemble</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:8px">
+          <span style="font:400 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:{{ ink40 }};text-transform:uppercase">Message</span>
+          <textarea rows="4" placeholder="Parlez-nous de votre terrain, de vos envies, de votre échéance…" style="background:none;border:none;border-bottom:1px solid {{ hairline }};color:{{ ink }};font-size:15px;padding:8px 0;outline:none;resize:vertical;font-family:inherit"></textarea>
+        </label>
+        <button type="submit" onMouseMove="{{ handleMagnetMove }}" onMouseLeave="{{ handleMagnetLeave }}" style="align-self:flex-start;margin-top:12px;padding:16px 32px;border:1px solid {{ ink }};background:none;color:{{ ink }};font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transform:translate({{ magnetX }}px,{{ magnetY }}px);transition:transform .2s cubic-bezier(.16,1,.3,1),background .3s,color .3s" style-hover="{{ ctaHover }}">Envoyer</button>
+      </form>
+    </sc-if>
+
+    <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:48px 0">
+        <div style="width:48px;height:1px;background:{{ accent }};margin-bottom:24px"></div>
+        <div style="font:italic 500 30px/1.2 Newsreader,serif;margin-bottom:14px">Message envoyé.</div>
+        <p style="font:400 15px/1.7 'Space Grotesk',sans-serif;color:{{ ink60 }}">Merci — nous revenons vers vous sous 48h.</p>
+      </div>
+    </sc-if>
+
+  </section>
+
+  <footer style="padding:40px;border-top:1px solid {{ hairline }};display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:400 10px/1 'JetBrains Mono',monospace;color:{{ ink40 }};letter-spacing:.04em">
+    <span>© 2026 Mathieu&amp;Co Studio</span>
+    <a href="Home.dc.html" style-hover="{{ navLinkHover }}">Retour à l'accueil</a>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { dark: false, submitted: false, pageProgress: 0, magnetX: 0, magnetY: 0 };
+  toggleDark = () => this.setState(s => ({ dark: !s.dark }));
+  handleSubmit = (e) => {
+    e.preventDefault();
+    this.setState({ submitted: true });
+  };
+  handleMagnetMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    this.setState({ magnetX: (e.clientX - (r.left + r.width / 2)) * 0.25, magnetY: (e.clientY - (r.top + r.height / 2)) * 0.3 });
+  };
+  handleMagnetLeave = () => this.setState({ magnetX: 0, magnetY: 0 });
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const doc = document.documentElement;
+      const range = doc.scrollHeight - doc.clientHeight;
+      const pp = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+      if (Math.abs(pp - this.state.pageProgress) > 0.002) this.setState({ pageProgress: pp });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+  }
+
+  renderVals() {
+    const d = this.state.dark;
+    const bg = d ? '#14283A' : '#F5F1E8';
+    const ink = d ? '#EFEAE2' : '#1E1B17';
+    const ink60 = d ? 'rgba(239,234,226,.6)' : 'rgba(30,27,23,.6)';
+    const ink40 = d ? 'rgba(239,234,226,.4)' : 'rgba(30,27,23,.4)';
+    const hairline = d ? 'rgba(239,234,226,.14)' : 'rgba(30,27,23,.12)';
+    const accent = d ? '#C9714E' : '#B5502E';
+
+    return {
+      dark: d, toggleDark: this.toggleDark, toggleLabel: d ? 'Mode clair' : 'Mode sombre',
+      bg, ink, ink60, ink40, hairline, accent,
+      navBg: d ? 'rgba(20,40,58,.94)' : 'rgba(245,241,232,.94)',
+      navLinkHover: { color: accent },
+      ctaHover: { background: ink, color: bg },
+      grainDot: d ? 'rgba(239,234,226,.05)' : 'rgba(30,27,23,.05)',
+      pageProgressPct: Math.round(this.state.pageProgress * 1000) / 10,
+      submitted: this.state.submitted,
+      handleSubmit: this.handleSubmit,
+      magnetX: this.state.magnetX,
+      magnetY: this.state.magnetY,
+      handleMagnetMove: this.handleMagnetMove,
+      handleMagnetLeave: this.handleMagnetLeave,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
